@@ -1,0 +1,68 @@
+version: "3.1"
+
+actions:
+  - action_recall_session
+  - action_compact_memory
+
+slots:
+  return_value:
+    type: any
+    mappings:
+      - type: controlled
+  incident_service:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_llm
+  incident_symptom:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_llm
+  incident_severity:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_llm
+  approval_to_proceed:
+    type: bool
+    influence_conversation: true
+    mappings:
+      - type: from_llm
+
+responses:
+  utter_ask_incident_service:
+    - text: "Which service or system is affected? (e.g., payments, auth, database)"
+  utter_ask_incident_symptom:
+    - text: "What is the symptom or error? What are users experiencing?"
+  utter_ask_incident_severity:
+    - text: "What is the severity level? (e.g., P1, P2, P3)"
+  utter_ask_approval_to_proceed:
+    - text: "I have drafted a runbook for this incident. Do you approve proceeding with it? (Yes/No)"
+  utter_greeting:
+    - text: "Hey! Good to see you. I'm your ops coworker — ready to help with tickets, incidents, or anything you need. What's going on?"
+    - text: "Hi there! How's it going? I'm here and ready — need to file a ticket, check on something, or just thinking out loud?"
+    - text: "Hey! What can I do for you today? I can help with support tickets, incident triage, runbook lookups — you name it."
+    - text: "Hello! Hope your day's going well. I'm standing by — what do you need help with?"
+  utter_thanks_response:
+    - text: "You're welcome! Happy to help anytime."
+    - text: "No problem at all! That's what I'm here for."
+    - text: "Glad I could help! Let me know if anything else comes up."
+    - text: "Anytime! I'm always here if you need me."
+  utter_capabilities:
+    - text: "I'm your always-on ops coworker! Here's what I can do:\n\n• **Log a support ticket** — describe an issue and I'll file it with priority, category, and tracking.\n• **Check ticket status** — give me a ticket ID like TCK-1001 and I'll look it up.\n• **Triage incidents** — report a production issue and I'll walk you through severity assessment and runbook steps.\n• **Search runbooks** — ask me how to investigate a problem and I'll find the right playbook.\n• **List & update tickets** — see what's open, change statuses, track progress.\n\nJust tell me what you need!"
+    - text: "Good question! I'm your ops coworker and here's my toolkit:\n\n• **Support tickets** — create, look up, list, or update them\n• **Incident triage** — walk through severity, impact, and next steps\n• **Runbook search** — find playbooks for common operational issues\n• **Session memory** — I remember what we worked on across conversations\n\nWhat would you like to start with?"
+  utter_can_do_something_else:
+    - text: "Anything else I can help with?"
+    - text: "What else can I do for you?"
+    - text: "Need anything else? I'm here."
+  utter_goodbye:
+    - text: "Take care — I'll be right here whenever you need me."
+    - text: "Catch you later! I'll keep an eye on things while you're away."
+    - text: "Signing off for now. Ping me anytime."
+  utter_chitchat:
+    - text: "I'm your ops coworker — I can log tickets, investigate incidents, check statuses, or look up runbooks. What do you need?"
+    - text: "Happy to chat! I'm best at helping with support tickets, incident triage, and looking things up in the runbooks. What's on your mind?"
+  utter_cannot_handle:
+    - text: "Hmm, I'm not sure how to help with that one. I'm good at logging tickets, checking statuses, triaging incidents, and searching runbooks — want to try one of those?"
+    - text: "That's outside my wheelhouse, but I can help you file a ticket, check on an existing one, or investigate an incident. What sounds right?"

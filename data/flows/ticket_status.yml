@@ -1,0 +1,24 @@
+flows:
+  check_ticket_status:
+    description: >
+      Look up or check the status of a specific support ticket. Only triggers when the user explicitly asks to check, lookup, view, or get the status/state of a ticket, or when they supply a ticket ID (like TCK-1234) to check. Do not trigger for general updates or status questions unless they specify they want to check an existing ticket status.
+    steps:
+      - set_slots:
+          - plan_template: "ticket_investigation"
+      - action: action_init_plan
+      - collect: lookup_ticket_id
+        description: The ticket identifier to check, for example TCK-1234.
+      - action: action_advance_step
+      - action: action_lookup_ticket
+      - action: action_advance_step
+        next:
+          - if: slots.ticket_found
+            then:
+              - action: utter_ticket_status
+              - action: action_advance_step
+              - action: action_complete_plan
+                next: END
+          - else:
+              - action: utter_ticket_not_found
+              - action: action_complete_plan
+                next: END

@@ -1,0 +1,54 @@
+# endpoints.yml — where DeepAgent connects to external services.
+#
+# LLM inference runs on Nebius Token Factory (OpenAI-compatible).
+# Copy the exact model id and base URL from your Nebius console.
+# Some models are region-pinned — check the base URL matches.
+
+action_endpoint:
+  actions_module: "actions"
+
+# Persistent conversation memory (swap to PostgreSQL for production)
+tracker_store:
+  type: SQL
+  dialect: "sqlite"
+  db: ".data/rasa_tracker.db"
+
+model_groups:
+  # Command Generator — needs precise instruction following
+  - id: nebius_command_llm
+    models:
+      - provider: self-hosted
+        model: Qwen/Qwen3-235B-A22B-Instruct-2507
+        api_base: "https://api.tokenfactory.nebius.com/v1"
+        api_key: ${NEBIUS_API_KEY}
+        temperature: 0.0
+        max_tokens: 1024
+        timeout: 30
+
+  # Agentic sub-agent — needs strong tool-calling
+  - id: nebius_agent_llm
+    models:
+      - provider: self-hosted
+        model: MiniMaxAI/MiniMax-M2.5
+        api_base: "https://api.tokenfactory.us-central1.nebius.com/v1"
+        api_key: ${NEBIUS_API_KEY}
+        temperature: 0.3
+        max_tokens: 1024
+        timeout: 60
+
+# NLG rephrasing is disabled to keep responses fully deterministic
+# nlg:
+#   type: rephrase
+#   summarize_history: false
+#   llm:
+#     model_group: nebius_command_llm
+
+# MCP tool servers. Only the optional `agentic/` level uses this; harmless otherwise.
+mcp_servers:
+  - name: ops_tools
+    url: http://localhost:8000/mcp
+    type: http
+
+# Voice is driven from the Python client (voice/) and dashboard via REST webhook.
+interaction_handling:
+  global_silence_timeout: 7

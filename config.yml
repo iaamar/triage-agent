@@ -1,0 +1,22 @@
+# config.yml — Rasa CALM pipeline for DeepAgent.
+#
+# CALM (Conversational AI with Language Models) uses an LLM "Command Generator"
+# to translate what the user says into structured commands (start a flow, fill a
+# slot, correct a value, cancel, ...). The FlowPolicy then executes your flows.
+
+recipe: default.v1
+language: en
+
+assistant_id: deepagent_ops_coworker
+
+pipeline:
+  - name: CompactLLMCommandGenerator
+    prompt_template: custom_command_prompt.jinja2
+    llm:
+      # References a model_group defined in endpoints.yml (Nebius Token Factory).
+      model_group: nebius_command_llm
+    flow_retrieval:
+      active: false
+
+policies:
+  - name: FlowPolicy

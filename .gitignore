@@ -1,0 +1,379 @@
+# macOS system files
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows system files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+System Volume Information/
+
+# Linux system files
+*~
+.remember/
+.claude/
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+
+# C extensions
+*.so
+*.dylib
+*.dll
+
+# Compiled object files
+*.o
+*.obj
+*.a
+*.lib
+*.la
+*.lo
+
+# Compiled Python files
+*.pyc
+*.pyd
+*.pyo
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Poetry
+poetry.lock
+
+# Pipenv
+Pipfile.lock
+
+# pdm
+pdm.lock
+.pdm.toml
+.pdm-python
+.pdm-build/
+
+# Pyenv
+.python-version
+
+# PEP 582 (Used by PDM and Pyflow)
+__pypackages__/
+
+# Package distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+setup.cfg
+setup.py
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+.coverage-reports/
+.coverage-summary/
+
+# Translations
+*.mo
+*.pot
+
+# Django
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+media/
+
+# Flask
+instance/
+.webassets-cache
+flask_session/
+
+# Scrapy
+.scrapy
+
+# MkDocs
+/site
+
+# Sphinx documentation
+docs/_build/
+
+# PyBuilder
+.pybuilder/
+target/
+
+# Type checking
+.mypy_cache/
+.pyre/
+.pytype/
+.dmypy.json
+dmypy.json
+
+# Linter logs
+ruff_cache/
+pylint-report.txt
+flake8-report.txt
+
+# Cython debug symbols
+cython_debug/
+
+# Profiling data
+.prof
+*.prof
+*.lprof
+
+# PyCharm
+.idea/
+*.iml
+workspace.xml
+tasks.xml
+shelf/
+.vscode/
+
+# VS Code settings
+.vscode/
+*.code-workspace
+.history/
+.settings/
+
+# JetBrains IDEs
+*.idea/
+*.iml
+*.ipr
+*.iws
+
+# Spyder
+.spyderproject
+.spyproject
+
+# Rope project
+.ropeproject
+
+# Google API credentials
+config/client_secret.json
+config/credentials.json
+
+# User configuration files
+config/quackimages_config.yaml
+**/_transient-files/
+
+# Keep template files
+!config/quackimages_config.yaml.template
+
+# Security-sensitive files
+*.pem
+*.key
+*.crt
+*.csr
+*.pfx
+*.der
+*.jks
+secrets/
+.envrc
+secrets.env
+.env.local
+*.env
+*.env.*
+
+# Logs and debugging files
+logs/
+*.log
+*.out
+*.err
+debug.log
+debug/
+*.bak
+
+# Temporary files
+tmp/
+temp/
+*.swp
+*.swo
+*.swn
+*.bak
+*.tmp
+*.orig
+*.rej
+*.pid
+*.lock
+*.log.*
+
+# AWS, GCP, and Azure credentials
+.aws/
+.gcloud/
+.azure/
+
+# Terraform state files
+*.tfstate
+*.tfstate.backup
+
+# Ansible
+*.retry
+
+# Docker
+docker-compose.override.yml
+.dockerignore
+Dockerfile~
+
+# Kubernetes
+.kube/
+
+# Ignore backups or archives
+*.tar
+*.tar.gz
+*.zip
+*.rar
+*.7z
+*.bz2
+*.xz
+
+# Ignore mounted volumes
+mnt/
+volumes/
+
+# Ignore binary executables
+*.exe
+*.app
+*.bin
+*.msi
+*.bat
+*.cmd
+*.sh~
+
+# Ignore database files
+*.sql
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+
+# Ignore machine learning artifacts
+*.h5
+*.hdf5
+*.pkl
+*.joblib
+*.pb
+*.ckpt
+*.onnx
+model/
+models/
+checkpoints/
+weights/
+logs/
+tensorboard/
+
+# Ignore cloud function builds
+.functions/
+.cloudfunctions/
+.cloudignore
+
+# Ignore CI/CD artifacts
+.circleci/
+.github/
+.gitlab-ci.yml
+.travis.yml
+azure-pipelines.yml
+jenkinsfile
+.gitpod.yml
+vercel.json
+now.json
+
+# Ignore editor-specific files
+*.swp
+*.swo
+*.swn
+.viminfo
+.nfs*
+
+# Ignore node_modules (if using a frontend)
+node_modules/
+
+# Ignore yarn.lock and package-lock.json (optional)
+yarn.lock
+package-lock.json
+
+# Ignore npm and yarn caches
+.npm/
+.yarn/
+
+# Ignore temporary config
+*.conf.tmp
+
+# Ignore Rust artifacts (if using Rust bindings)
+target/
+Cargo.lock
+
+# Ignore Go build files
+*.mod
+*.sum
+*.exe
+*.test
+*.prof
+
+# Ignore system-specific files
+thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+System Volume Information/
+
+**/_transient-files/
+
+/quack-core/output/
+/quack-core/path/
+
+tests/audio/
+
+.rasa/
+
+# Rasa
+.rasa/
+models/
+results/
+ 
+# Generated audio (re-create with: make generate-audio)
+tests/audio/
+tests/audio_responses/
+ 
+# Session debug logs (re-created each run — never commit)
+.logs/
+
+# Persistent data stores (SQLite DBs, legacy JSON)
+.data/

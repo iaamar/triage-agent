@@ -1,0 +1,39 @@
+flows:
+  greeting:
+    description: >
+      Respond to casual greetings, hellos, check-ins, and social openers. Triggers
+      when the user says hi, hey, hello, good morning, good afternoon, what's up,
+      how are you, how's it going, yo, sup, howdy, or any other greeting, social
+      pleasantry, casual opener, or friendly check-in like "how are you doing",
+      "how's your day", "what's happening" that is NOT a specific task request.
+    steps:
+      - action: utter_greeting
+        next: END
+
+  say_goodbye:
+    description: >
+      Say goodbye when the user is leaving. Triggers when the user says bye,
+      goodbye, see you, thanks bye, later, take care, I'm done, that's all,
+      cheers, thank you goodbye, or any farewell or sign-off message.
+    steps:
+      - action: utter_goodbye
+        next: END
+
+  say_thanks:
+    description: >
+      Respond to thank-you messages. Triggers when the user says thanks,
+      thank you, appreciate it, that was helpful, great job, awesome,
+      nice work, or any expression of gratitude or appreciation.
+    steps:
+      - action: utter_thanks_response
+        next: END
+
+  explain_capabilities:
+    description: >
+      Explain what this agent can do. Triggers when the user asks what you can do,
+      what your capabilities are, what you help with, how you can help, what
+      services you offer, or says things like "help", "what can you do",
+      "what are you", "who are you", "what's your purpose".
+    steps:
+      - action: utter_capabilities
+        next: END
